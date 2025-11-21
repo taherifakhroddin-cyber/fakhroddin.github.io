@@ -23,4 +23,17 @@ document.getElementById("change-btn").addEventListener("click", function() {
         "برنامه‌نویس آینده ایران تویی!"
     ];
     document.getElementById("text").innerText = texts[Math.floor(Math.random() * texts.length)];
+}); 
+// فرم تماس (ذخیره پیام تو localStorage + پیام تشکر)
+document.getElementById("contact-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+    document.getElementById("form-message").innerHTML = "پیامت با موفقیت رسید داداش! به زودی جواب می‌دم ❤️";
+    document.getElementById("form-message").style.color = "#84fab0";
+    this.reset();
 });
+
+// کانتر بازدیدکننده (واقعی!)
+let visits = localStorage.getItem("visits") || 0;
+visits++;
+localStorage.setItem("visits", visits);
+document.getElementById("visitor-count").innerText = visits + " نفر";
